@@ -4,4 +4,4 @@ environment: dev
 
 image:
   repository: ghcr.io/my-rtle/todo-gemini-agent-final
-  tag: "256258e3a29e0df859adeb5d0b51cc4b4a29ca1e@sha256:fc7d040fbac99c539af072c69fa0d598dcf264123ceb0e867faa16d5134a09ea"
+  tag: "e6e4554c9f5280c3f3d32459feaabc4a3230f9eb@sha256:adc00e4301d1107b664718913546e21d5cc8d6d51d8866281e5abc4025b8cbf6"
