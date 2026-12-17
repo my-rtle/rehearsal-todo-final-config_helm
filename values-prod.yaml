@@ -3,7 +3,7 @@ environment: prod
 
 image:
   repository: asia-northeast3-docker.pkg.dev/dahyun-woo-w4-261015-257e/dahyunwoo-repo/todo-gemini-agent-final
-  tag: "final-20223145@sha256:d218b8b008a4302ef5765299a930a3bf0cf6e8202789f591c805bb0065006a04"
+  tag: "e6e4554c9f5280c3f3d32459feaabc4a3230f9eb@sha256:3fad35b96029b3fe52873c6c647431cd6d5e1575be7a689253c2fe6eef9c018f"
 
 service:
   type: LoadBalancer           # 외부 IP (HTTP 80)
