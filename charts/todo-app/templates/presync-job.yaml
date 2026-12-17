@@ -1,0 +1,43 @@
+{{- if .Values.presync.enabled }}
+# PreSync Hook: Sync 가 리소스를 적용하기 "전에" 먼저 실행되어 학번과 이번에 배포할 이미지 태그를 출력하고 종료한다.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ include "todo-app.fullname" . }}-presync
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "todo-app.labels" . | nindent 4 }}
+  annotations:
+    argocd.argoproj.io/hook: PreSync
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation   # 성공해도 Job 을 남겨 로그를 확인할 수 있게 한다 (다음 Sync 때 삭제 후 재생성)
+    ignore-check.kube-linter.io/no-liveness-probe: "일회성 Job 은 probe 대상이 아님"
+    ignore-check.kube-linter.io/no-readiness-probe: "일회성 Job 은 probe 대상이 아님"
+    ignore-check.kube-linter.io/job-ttl-seconds-after-finished: "Job 삭제는 hook-delete-policy 가 담당"
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 120
+  template:
+    spec:
+      restartPolicy: Never
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: presync
+          image: {{ .Values.presync.image }}
+          command: ["sh", "-c", "echo PreSync hook: student-id={{ .Values.studentId }} env={{ .Values.environment }} image={{ .Values.image.repository }}:{{ .Values.image.tag }}"]
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+            limits:
+              memory: 32Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+{{- end }}

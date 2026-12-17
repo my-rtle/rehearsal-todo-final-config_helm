@@ -1,0 +1,7 @@
+# dev (todo-20223145-dev) — ghcr.io 이미지. 승격 PR 이 아래 image.tag 한 줄만 갱신한다.
+# image.tag = "<앱 저장소 커밋 SHA>@<이미지 digest>"  → 이미지 참조가 repo:<sha>@sha256:... (digest 로 고정)
+environment: dev
+
+image:
+  repository: ghcr.io/my-rtle/todo-gemini-agent-final
+  tag: "final-20223145@sha256:d218b8b008a4302ef5765299a930a3bf0cf6e8202789f591c805bb0065006a04"

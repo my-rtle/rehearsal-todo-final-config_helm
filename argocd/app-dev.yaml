@@ -1,0 +1,28 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: todo-20223145-dev
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io   # Application 삭제 시 배포된 리소스까지 cascade 삭제
+  labels:
+    env: dev
+spec:
+  project: todo
+  source:
+    repoURL: https://github.com/my-rtle/rehearsal-todo-final-config_helm.git
+    targetRevision: main
+    path: charts/todo-app
+    helm:
+      releaseName: todo-app
+      valueFiles:
+        - ../../values-dev.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: todo-20223145-dev
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

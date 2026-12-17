@@ -1,0 +1,6 @@
+apiVersion: v2
+name: todo-app
+description: getting-started-todo-app-claude-agent (FastAPI + SQLite + Google ADK) — dev · stg · prod 공통 차트
+type: application
+version: 0.45.0         # 0.<N>.0 (N=45, 학번 20223145 끝 2자리)
+appVersion: "final-20223145" # 참고용. 실제 이미지 태그는 image.tag
